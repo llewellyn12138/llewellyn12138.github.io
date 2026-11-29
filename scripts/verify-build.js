@@ -233,18 +233,28 @@ ok('root player.html absent from dist', !fs.existsSync(path.join(dist, 'player.h
 ok('dist/CNAME published', fs.existsSync(path.join(dist, 'CNAME')));
 
 // 5b. Stylesheet URLs must carry the content hash, otherwise a CSS-only deploy
-//     can sit behind the 10-minute Pages cache and look undelivered.
+//     can sit behind the 10-minute Pages cache and look undelivered. Pages do
+//     not all link the same set (the player page has no platform.css).
 console.log('[cache fingerprint]');
 {
-  const cssHash = require('crypto').createHash('sha1')
-    .update(fs.readFileSync(path.join(dist, 'assets', 'css', 'platform.css')))
-    .digest('hex').slice(0, 10);
-  for (const rel of ['index.html', 'software/index.html', 'apps/media-player/index.html']) {
+  const crypto = require('crypto');
+  const hashOf = (rel) => crypto.createHash('sha1')
+    .update(fs.readFileSync(path.join(dist, rel))).digest('hex').slice(0, 10);
+  const want = {
+    platform: hashOf('assets/css/platform.css'),
+    theme: hashOf('assets/css/theme.css'),
+  };
+  const pages = ['index.html', 'software/index.html', 'apps/media-player/index.html', 'blog/index.html'];
+  for (const rel of pages) {
     const p = path.join(dist, rel);
     if (!fs.existsSync(p)) { ok(rel + ' exists', false); continue; }
-    const s = fs.readFileSync(p, 'utf8');
+    const html = fs.readFileSync(p, 'utf8');
+    const linked = [...html.matchAll(/assets\/css\/(platform|theme)\.css\?v=([0-9a-f]{10})/g)];
+    const bare = [...html.matchAll(/assets\/css\/(platform|theme)\.css(?!\?v=)/g)].map((m) => m[1]);
+    const stale = linked.filter((m) => m[2] !== want[m[1]]).map((m) => m[1]);
     ok(rel + ' stylesheets are fingerprinted',
-      s.includes('assets/css/platform.css?v=' + cssHash) && /assets\/css\/theme\.css\?v=[0-9a-f]{10}/.test(s));
+      (linked.length > 0 || rel === 'blog/index.html') && bare.length === 0 && stale.length === 0,
+      bare.length ? 'no hash: ' + bare.join(',') : stale.length ? 'stale hash: ' + stale.join(',') : linked.length + ' links');
   }
 }
 
