@@ -116,33 +116,9 @@
       });
     };
 
-    // Preferred anchor: the nav row container, right after the links. Appending
-    // to the <ul> itself pushed the button onto a second line as soon as the
-    // links filled the row, so it goes in as a flex sibling instead.
-    var navMain = document.querySelector('.rd-navbar-main');
-    if (navMain) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pf-theme-toggle pf-nav-theme';
-      wire(btn);
-      navMain.appendChild(btn);
-      paintButton(btn);
-      return;
-    }
-    // Fallback: the navbar social icon row.
-    var host = document.querySelector('.list-share-2');
-    if (host) {
-      var li = document.createElement('li');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pf-theme-toggle';
-      wire(btn);
-      li.appendChild(btn);
-      host.appendChild(li);
-      paintButton(btn);
-      return;
-    }
-    // Fallback: a floating button in the corner of pages without a navbar row.
+    // One placement on every page, blog included: a floating button pinned to
+    // the bottom-right corner. The nav row could not take it — with seven links
+    // at the current size it either wrapped or crowded the brand.
     var float = document.createElement('button');
     float.type = 'button';
     float.className = 'pf-theme-toggle is-floating';
