@@ -12,8 +12,8 @@
  *   PlatformTheme.set('dark' | 'light' | 'auto')
  *   PlatformTheme.current()  'light' | 'dark'
  *
- * The button markup is injected into the .rd-navbar-nav row so every page gets
- * it without hand-editing each HTML file.
+ * The button markup is injected as a floating button pinned to the bottom-right
+ * corner, so every page gets it without hand-editing each HTML file.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -116,9 +116,8 @@
       });
     };
 
-    // One placement on every page, blog included: a floating button pinned to
-    // the bottom-right corner. The nav row could not take it — with seven links
-    // at the current size it either wrapped or crowded the brand.
+    // One placement on every page: a floating button in the bottom-right
+    // corner, stacked above the template's back-to-top button.
     var float = document.createElement('button');
     float.type = 'button';
     float.className = 'pf-theme-toggle is-floating';
