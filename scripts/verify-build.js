@@ -102,10 +102,18 @@ console.log('[theme wiring]');
     const s = fs.readFileSync(p, 'utf8');
     const headEnd = s.indexOf('</head>');
     const bodyEnd = s.lastIndexOf('</body>');
-    const cssAt = s.indexOf(`href="${prefix}assets/css/theme.css"`);
-    const jsAt = s.indexOf(`src="${prefix}assets/js/theme.js"`);
+    // Asset URLs carry a cache-busting ?v=<hash>, so match the attribute value
+    // with an optional query instead of an exact quoted string.
+    const at = (attr, relPath) => {
+      const esc = (v) => v.split('.').join('\\.');
+      const re = new RegExp(attr + '="' + esc(prefix + relPath) + '(\\?[^"]*)?"');
+      const m = s.match(re);
+      return m ? m.index : -1;
+    };
+    const cssAt = at('href', 'assets/css/theme.css');
+    const jsAt = at('src', 'assets/js/theme.js');
     const inlineAt = s.indexOf('pf-theme:start');
-    const platAt = s.indexOf(`href="${prefix}assets/css/platform.css"`);
+    const platAt = at('href', 'assets/css/platform.css');
     const okPage = cssAt > 0 && cssAt < headEnd
       && jsAt > headEnd && jsAt < bodyEnd
       && inlineAt > 0 && inlineAt < headEnd
