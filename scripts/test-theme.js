@@ -37,27 +37,26 @@ function makeEl(tag) {
 }
 
 function boot() {
-  const shareRow = makeEl('ul');
   const rootEl = makeEl('html');
+  const body = makeEl('body');
   const store = {};
   const timers = [];
+
+  const toggleInBody = () => body.children.filter(
+    (c) => typeof c.className === 'string' && c.className.split(' ').indexOf('pf-theme-toggle') !== -1
+  );
 
   const document = {
     documentElement: rootEl,
     readyState: 'complete',
-    body: makeEl('body'),
+    body,
     createElement: makeEl,
     querySelector(sel) {
-      if (sel === '.list-share-2') return shareRow;
-      if (sel === '.pf-theme-toggle') {
-        return shareRow.children.length ? shareRow.children[0].children[0] : null;
-      }
+      if (sel === '.pf-theme-toggle') return toggleInBody()[0] || null;
       return null;
     },
     querySelectorAll(sel) {
-      if (sel === '.pf-theme-toggle') {
-        return shareRow.children.length ? [shareRow.children[0].children[0]] : [];
-      }
+      if (sel === '.pf-theme-toggle') return toggleInBody();
       return [];
     },
     addEventListener() {},
@@ -82,7 +81,7 @@ function boot() {
   const ctx = vm.createContext(sandbox);
   vm.runInContext(src, ctx);
 
-  return { T: sandbox.PlatformTheme, shareRow, rootEl, store, timers };
+  return { T: sandbox.PlatformTheme, body, rootEl, store, timers };
 }
 
 let fails = 0;
@@ -91,8 +90,10 @@ const ok = (l, c, e) => {
   if (!c) fails++;
 };
 
-const { T, shareRow, rootEl, store, timers } = boot();
-const btn = () => shareRow.children[0].children[0];
+const { T, body, rootEl, store, timers } = boot();
+const btn = () => body.children.filter(
+  (c) => typeof c.className === 'string' && c.className.split(' ').indexOf('pf-theme-toggle') !== -1
+)[0];
 
 console.log('[exposes API]');
 ok('PlatformTheme present', !!(T && T.toggle && T.set && T.current));
@@ -100,6 +101,7 @@ ok('PlatformTheme present', !!(T && T.toggle && T.set && T.current));
 console.log('\n[three-state cycle]');
 ok('default mode is auto', store['pf-theme'] === undefined || store['pf-theme'] === 'auto');
 ok('auto icon shown', /mdi-theme-light-dark/.test(btn().innerHTML));
+ok('one button, bottom-right placement', body.children.length === 1 && /is-floating/.test(btn().className), btn() && btn().className);
 
 T.toggle();
 ok('auto -> light', T.current() === 'light',  store['pf-theme']);
@@ -136,6 +138,7 @@ const css = fs.readFileSync(path.join(root, 'assets', 'css', 'theme.css'), 'utf8
   ['scrollbar', /::-webkit-scrollbar-thumb/],
   ['inline style overrides', /\[style\*="background: #fff"\]/],
   ['transition gate', /html\.pf-theme-ready body/],
+  ['floating toggle', /\.pf-theme-toggle\.is-floating/],
 ].forEach(([label, re]) => ok(label, re.test(css)));
 
 console.log('\n' + (fails === 0 ? 'THEME TEST OK' : fails + ' FAILURE(S)'));

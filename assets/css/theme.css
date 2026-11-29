@@ -413,16 +413,32 @@ html[data-theme='dark'] .gl-copy:hover {
   from { transform: rotate(0deg) scale(.7); opacity: .3; }
   to   { transform: rotate(180deg) scale(1); opacity: 1; }
 }
-/* Placement: flex sibling of the nav list, so it sits at the end of the link
-   row without ever wrapping the list. */
-.rd-navbar-main > .pf-theme-toggle {
-  flex: 0 0 auto;
-  margin-left: 18px;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  font-size: 18px;
+/* Placement: a floating button in the bottom-right corner, on every page
+   (portal and blog alike). It must clear the gallery lightbox and the
+   gallery's own toast, hence the z-index just below them. */
+.pf-theme-toggle.is-floating {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 9000;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--pf-line);
+  background: var(--pf-card-bg);
+  color: var(--pf-text-soft);
+  box-shadow: 0 10px 28px rgba(16, 20, 28, .2);
+  font-size: 26px;
 }
-.rd-navbar-main > .pf-theme-toggle .mdi { font-size: 18px; }
-/* Kept as a fallback for pages that only expose the social row */
-.list-share-2 .pf-theme-toggle { margin-left: 6px; vertical-align: middle; }
+.pf-theme-toggle.is-floating .mdi { font-size: 26px; }
+.pf-theme-toggle.is-floating:hover {
+  color: var(--pf-accent);
+  border-color: var(--pf-accent);
+  background: var(--pf-accent-soft);
+}
+html[data-theme='dark'] .pf-theme-toggle.is-floating {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+}
+@media (max-width: 575px) {
+  .pf-theme-toggle.is-floating { right: 16px; bottom: 16px; width: 50px; height: 50px; font-size: 23px; }
+}
