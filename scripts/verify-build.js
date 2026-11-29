@@ -232,6 +232,22 @@ ok('dist/apps/media-player/index.html', fs.existsSync(path.join(dist, 'apps', 'm
 ok('root player.html absent from dist', !fs.existsSync(path.join(dist, 'player.html')));
 ok('dist/CNAME published', fs.existsSync(path.join(dist, 'CNAME')));
 
+// 5b. Stylesheet URLs must carry the content hash, otherwise a CSS-only deploy
+//     can sit behind the 10-minute Pages cache and look undelivered.
+console.log('[cache fingerprint]');
+{
+  const cssHash = require('crypto').createHash('sha1')
+    .update(fs.readFileSync(path.join(dist, 'assets', 'css', 'platform.css')))
+    .digest('hex').slice(0, 10);
+  for (const rel of ['index.html', 'software/index.html', 'apps/media-player/index.html']) {
+    const p = path.join(dist, rel);
+    if (!fs.existsSync(p)) { ok(rel + ' exists', false); continue; }
+    const s = fs.readFileSync(p, 'utf8');
+    ok(rel + ' stylesheets are fingerprinted',
+      s.includes('assets/css/platform.css?v=' + cssHash) && /assets\/css\/theme\.css\?v=[0-9a-f]{10}/.test(s));
+  }
+}
+
 // 6. Heading type: the grunge face ships, every heading points at it, and no
 //    enormous source file leaks into the artifact. A missing woff2 only
 //    degrades headings to the system sans, so nothing else would notice.

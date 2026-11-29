@@ -121,4 +121,9 @@ run(process.execPath, [path.join(repoRoot, 'scripts', 'gen-data-js.js')], repoRo
 const latestJs = path.join(repoRoot, 'blog-latest.js');
 if (fs.existsSync(latestJs)) fs.copyFileSync(latestJs, path.join(distDir, 'blog-latest.js'));
 
+// Fingerprint the stylesheet URLs last: GitHub Pages caches assets for ten
+// minutes, so a CSS-only deploy can look like it never landed. The hash makes
+// every CSS edit a fresh URL.
+run(process.execPath, [path.join(repoRoot, 'scripts', 'bust-cache.js')], repoRoot);
+
 console.log('[build] 6/6 done -> dist/');
