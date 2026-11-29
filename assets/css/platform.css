@@ -387,7 +387,8 @@ html body .page { opacity: 1; }
   margin-bottom: 10px;
 }
 .pf-card-title {
-  font-size: 15px;
+  font-size: 18px;
+  letter-spacing: .02em;
   font-weight: 700;
   margin: 0 0 6px;
   line-height: 1.4;
@@ -704,13 +705,14 @@ html body .page { opacity: 1; }
 }
 .pf-post-info { display: flex; flex-direction: column; min-width: 0; }
 .pf-post-title {
-  font-size: 14.5px;
+  font-size: 18px;
+  letter-spacing: .02em;
   font-weight: 700;
   line-height: 1.5;
   color: var(--pf-ink);
   margin: 0 0 6px;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -821,7 +823,7 @@ html body .page { opacity: 1; }
 }
 .pf-shortcut-title {
   display: block;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--pf-ink);
   transition: color .25s ease;
