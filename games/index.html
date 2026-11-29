@@ -89,7 +89,7 @@
         <p>用 Canvas / DOM 写的小游戏，无需安装、无需登录，点开即玩。</p>
         <div class="pf-hero-meta">
           <span class="pf-pill"><span class="mdi mdi-gamepad-variant"></span> 纯前端小游戏，摸鱼片刻</span>
-          <span class="pf-pill" data-registry-count>共 <strong>1</strong> 项 · 已上线 <strong>0</strong></span>
+          <span class="pf-pill" data-registry-count>共 <strong>2</strong> 项 · 已上线 <strong>1</strong></span>
         </div>
       </div>
     </section>
@@ -104,8 +104,8 @@
           </div>
           <a class="pf-latest-all" href="../index.html">← 返回首页</a>
         </div>
-        <div class="pf-grid" id="registry-grid" data-registry="../games/manifest.json" data-registry-key="games" data-registry-base="../" data-registry-head="#registry-title"><div class="pf-card-wrap"><article class="pf-card is-planned"><div class="pf-card-media"><span class="pf-badge pf-badge-planned">敬请期待</span><img src="../images/gallery-1-1200x800-original.jpg" alt="小游戏板块（还在攒）" loading="lazy" onerror="this.onerror=null;this.parentNode.classList.add('pf-media-fallback')"/><span class="pf-fallback-icon mdi mdi-gamepad-variant"></span></div><div class="pf-card-body"><span class="pf-card-icon mdi mdi-gamepad-variant"></span><h3 class="pf-card-title">小游戏板块（还在攒）</h3><p class="pf-card-desc">目前还没有上线的小游戏。技术方向已定：原生 HTML + ESM + Canvas，零构建，点开即玩；攒够了就放上来。</p><div class="pf-tags"><span class="pf-tag">规划中</span><span class="pf-tag">零构建</span></div><div class="pf-card-foot"><span>本站</span><span class="pf-card-link">待上线</span></div></div></article></div></div>
-        <div class="pf-note"><strong>维护说明：</strong>还没有上线的小游戏，卡片位先占着。做好的游戏放进 <code>games/&lt;name&gt;/</code>，在 <code>games/manifest.json</code> 里登记一条、把 <code>status</code> 改成 <code>online</code>，列表与计数会自动更新。</div>
+        <div class="pf-grid" id="registry-grid" data-registry="../games/manifest.json" data-registry-key="games" data-registry-base="../" data-registry-head="#registry-title"><div class="pf-card-wrap"><a class="pf-card" href="../games/2048/"><div class="pf-card-media"><span class="pf-fallback-icon mdi mdi-grid"></span></div><div class="pf-card-body"><span class="pf-card-icon mdi mdi-grid"></span><h3 class="pf-card-title">2048</h3><p class="pf-card-desc">经典数字合并：方向键或滑动，把相同数字并成 2048。纯前端零依赖，最高分存在本机浏览器里。</p><div class="pf-tags"><span class="pf-tag">益智</span><span class="pf-tag">纯前端</span><span class="pf-tag">零依赖</span></div><div class="pf-card-foot"><span>2026-11-29</span><span class="pf-card-link">打开 →</span></div></div></a></div><div class="pf-card-wrap"><article class="pf-card is-planned"><div class="pf-card-media"><span class="pf-badge pf-badge-planned">敬请期待</span><img src="../images/gallery-1-1200x800-original.jpg" alt="再来一个" loading="lazy" onerror="this.onerror=null;this.parentNode.classList.add('pf-media-fallback')"/><span class="pf-fallback-icon mdi mdi-gamepad-variant"></span></div><div class="pf-card-body"><span class="pf-card-icon mdi mdi-gamepad-variant"></span><h3 class="pf-card-title">再来一个</h3><p class="pf-card-desc">还想再放一个：原生 HTML + ESM + Canvas，零构建、点开即玩。想好做什么就加进来。</p><div class="pf-tags"><span class="pf-tag">规划中</span><span class="pf-tag">零构建</span></div><div class="pf-card-foot"><span>本站</span><span class="pf-card-link">待上线</span></div></div></article></div></div>
+        <div class="pf-note"><strong>维护说明：</strong>卡片由 <code>games/manifest.json</code> 驱动。新游戏放进 <code>games/&lt;name&gt;/</code>，在清单里登记一条、把 <code>status</code> 设成 <code>online</code>，列表与计数会自动更新。</div>
       </div>
     </section>
 
