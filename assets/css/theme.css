@@ -418,8 +418,10 @@ html[data-theme='dark'] .gl-copy:hover {
    gallery's own toast, hence the z-index just below them. */
 .pf-theme-toggle.is-floating {
   position: fixed;
-  right: 26px;
-  bottom: 26px;
+  /* The template's back-to-top button (.ui-to-top) sits at right/bottom 40px,
+     60x60. Stack the switch above it instead of on top of it. */
+  right: 40px;
+  bottom: 114px;
   z-index: 9000;
   width: 56px;
   height: 56px;
