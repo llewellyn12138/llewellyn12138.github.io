@@ -126,11 +126,18 @@
     // Group into category sections when the manifest defines categories.
     var groups = groupItems(items, data.categories);
     container.className = groups ? 'pf-grouped' : 'pf-grid';
+    // The build already pre-renders the same markup. Only touch the DOM when the
+    // manifest really differs — otherwise every load would replace the cards and
+    // restart their entrance animation (a visible flash / ghost cards).
+    var setsSame = function (html) {
+      return container.innerHTML.trim() === html.trim();
+    };
     if (!groups) {
-      container.innerHTML = items.map(function (it, i) { return buildCard(it, i, base); }).join('');
+      var flatHtml = items.map(function (it, i) { return buildCard(it, i, base); }).join('');
+      if (!setsSame(flatHtml)) container.innerHTML = flatHtml;
       return;
     }
-    container.innerHTML = groups.map(function (g) {
+    var groupedHtml = groups.map(function (g) {
       return (
         '<section class="pf-cat">' +
           '<h3 class="pf-cat-title"><span class="mdi ' + esc(g.icon) + '"></span>' +
@@ -142,6 +149,7 @@
         '</section>'
       );
     }).join('');
+    if (!setsSame(groupedHtml)) container.innerHTML = groupedHtml;
   }
 
   // Split items into category groups. Returns null when the manifest has no
