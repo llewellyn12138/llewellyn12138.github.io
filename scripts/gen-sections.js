@@ -45,33 +45,25 @@ function loadStatic(dir) {
 
 const SECTIONS = [
   {
-    dir: 'games',
-    title: '小游戏',
-    eyebrow: 'Games',
-    subtitle: '纯前端小游戏，摸鱼片刻',
-    description: '用 Canvas / DOM 写的小游戏，无需安装、无需登录，点开即玩。',
-    icon: 'mdi-gamepad-variant',
-    note: '卡片由 <code>games/manifest.json</code> 驱动。新游戏放进 <code>games/&lt;name&gt;/</code>，在清单里登记一条、把 <code>status</code> 设成 <code>online</code>，列表与计数会自动更新。',
-  },
-  {
     dir: 'tools',
-    title: '工具',
+    title: '在线工具',
     eyebrow: 'Tools',
-    subtitle: '顺手就用的网页工具',
+    subtitle: '顺手就用的在线工具',
     description: '编码转换、格式化、计算器等随手可用的网页小工具，全部在本地运算，不上传任何数据。',
     icon: 'mdi-screwdriver',
     note: '上面的工具多数是在线服务，点开即用，不由本站托管。写了新工具时，把页面放进 <code>tools/&lt;name&gt;/</code>，再登记到 <code>tools/manifest.json</code>。',
   },
   {
     dir: 'software',
-    title: '软件库',
-    eyebrow: 'Software',
-    subtitle: '软件、小应用与下载',
-    description: '自己写的软件、小应用、脚本与安装包。大文件走 GitHub Releases 外链，小文件直接放在本站仓库里。',
+    title: '应用与游戏',
+    eyebrow: 'Apps & Games',
+    subtitle: '软件、小应用与小游戏',
+    description: '自己写的软件、小应用与小游戏：要装的下载，纯前端的点开就玩。大文件走 GitHub Releases 外链，小文件直接放在本站仓库里。',
     icon: 'mdi-package-variant-closed',
-    note: '分发约定：体积较大或需要版本管理的安装包上传到 <strong>GitHub Releases</strong>，在 <code>software/manifest.json</code> 里用 <code>"external": true</code> + Releases 链接登记；小于 10 MB 的单文件可以放进 <code>software/files/</code> 直接由本站提供下载。小应用（纯前端页面）也登记在这里。',
+    note: '分发约定：体积较大或需要版本管理的安装包上传到 <strong>GitHub Releases</strong>，在 <code>software/manifest.json</code> 里用 <code>"external": true</code> + Releases 链接登记；小于 10 MB 的单文件可以放进 <code>software/files/</code> 直接由本站提供下载。小应用与小游戏（纯前端页面）也在这一页，按分类展示。',
   },
 ];
+
 
 function page(s) {
   const canonical = SITE + '/' + s.dir + '/';
@@ -158,6 +150,11 @@ ${chrome_.navHtml(P, s.dir + '/', '                    ')}
 
     <!-- Section hero -->
     <section class="pf-hero">
+      <div class="pf-hero-slides" aria-hidden="true">
+        <span style="background-image:url(${P}images/banner-home-1.jpg)"></span>
+        <span style="background-image:url(${P}images/banner-home-2.jpg)"></span>
+        <span style="background-image:url(${P}images/bg-1.jpg)"></span>
+      </div>
       <div class="container">
         <span class="pf-eyebrow"><span class="mdi ${s.icon}"></span> ${s.eyebrow}</span>
         <h1>${s.title}</h1>

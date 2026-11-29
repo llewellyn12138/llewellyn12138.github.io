@@ -33,7 +33,6 @@ const REQUIRED_FILES = [
   'apps/index.html',
   'apps/media-player/index.html',
   'games/index.html',
-  'games/manifest.json',
   'tools/index.html',
   'tools/manifest.json',
   'gallery/index.html',

@@ -2,8 +2,8 @@
    Source of truth: manifest.json */
 window.PF_MANIFEST = window.PF_MANIFEST || {};
 window.PF_MANIFEST["tools"] = {
-  "title": "工具",
-  "description": "顺手就用的网页工具，全部在外部站点运行",
+  "title": "在线工具",
+  "description": "顺手就用的在线工具",
   "categories": [
     {
       "name": "转换",

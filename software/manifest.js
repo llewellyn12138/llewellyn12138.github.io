@@ -2,8 +2,8 @@
    Source of truth: manifest.json */
 window.PF_MANIFEST = window.PF_MANIFEST || {};
 window.PF_MANIFEST["software"] = {
-  "title": "软件库",
-  "description": "软件、小应用与下载",
+  "title": "应用与游戏",
+  "description": "软件、小应用与小游戏",
   "items": [
     {
       "name": "MKVToolNix",
@@ -48,6 +48,21 @@ window.PF_MANIFEST["software"] = {
       "status": "planned",
       "external": false,
       "category": "软件"
+    },
+    {
+      "name": "2048",
+      "description": "经典数字合并：方向键或滑动，把相同数字并成 2048。纯前端零依赖，最高分存在本机浏览器里。",
+      "link": "/games/2048/",
+      "icon": "mdi-grid",
+      "tags": [
+        "益智",
+        "纯前端",
+        "零依赖"
+      ],
+      "status": "online",
+      "external": false,
+      "date": "2026-11-29",
+      "category": "小游戏"
     }
   ],
   "categories": [
@@ -60,6 +75,11 @@ window.PF_MANIFEST["software"] = {
       "name": "小应用",
       "icon": "mdi-apps",
       "desc": "纯前端，点开即用"
+    },
+    {
+      "name": "小游戏",
+      "icon": "mdi-gamepad-variant",
+      "desc": "摸鱼片刻，点开就玩"
     }
   ]
 };

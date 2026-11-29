@@ -153,6 +153,42 @@ html body .page { opacity: 1; }
 }
 
 /* Section hero / breadcrumb ------------------------------------------------ */
+/* Dynamic hero backdrop: three photos cross-fading behind a light veil, so the
+   section banners move like the home page while the copy stays readable. */
+.pf-hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.pf-hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .8) 0%, rgba(246, 247, 249, .87) 62%, rgba(241, 243, 246, .9) 100%);
+}
+.pf-hero-slides span {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 40%;
+  opacity: 0;
+  animation: pfHeroFade 21s ease-in-out infinite;
+}
+.pf-hero-slides span:nth-child(2) { animation-delay: 7s; }
+.pf-hero-slides span:nth-child(3) { animation-delay: 14s; }
+@keyframes pfHeroFade {
+  0%   { opacity: 0; }
+  6%   { opacity: 1; }
+  30%  { opacity: 1; }
+  37%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+/* Respect reduced-motion: keep one static frame instead of cycling. */
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero-slides span { animation: none; }
+  .pf-hero-slides span:first-child { opacity: 1; }
+}
 .pf-hero {
   position: relative;
   padding: 62px 0 54px;
@@ -755,7 +791,8 @@ html body .page { opacity: 1; }
   box-sizing: border-box;
 }
 @media (min-width: 768px) { .pf-shortcut { width: 33.3333%; } }
-@media (min-width: 1200px) { .pf-shortcut { width: 20%; } }
+/* Four entry cards now (games moved into「应用与游戏」) */
+@media (min-width: 1200px) { .pf-shortcut { width: 25%; } }
 .pf-shortcut-inner {
   position: relative;
   display: block;

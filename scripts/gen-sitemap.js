@@ -22,7 +22,6 @@ const STATIC_PAGES = [
   { loc: '/', file: 'index.html', priority: '1.0' },
   { loc: '/blog/', file: 'blog-source/index.html', priority: '0.9' },
   { loc: '/software/', file: 'software/index.html', priority: '0.8' },
-  { loc: '/games/', file: 'games/index.html', priority: '0.7' },
   { loc: '/tools/', file: 'tools/index.html', priority: '0.8' },
   { loc: '/gallery/', file: 'gallery/index.html', priority: '0.7' },
   { loc: '/media.html', file: 'media.html', priority: '0.6' },

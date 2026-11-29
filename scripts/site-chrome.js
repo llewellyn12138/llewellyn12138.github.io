@@ -14,9 +14,8 @@
 const LINKS = [
   { label: '首页', href: 'index.html', nav: true },
   { label: '博客', href: 'blog/', nav: true },
-  { label: '软件库', href: 'software/', nav: true },
-  { label: '小游戏', href: 'games/', nav: true },
-  { label: '工具', href: 'tools/', nav: true },
+  { label: '应用与游戏', href: 'software/', nav: true },
+  { label: '在线工具', href: 'tools/', nav: true },
   { label: '图库', href: 'gallery/', nav: true },
   { label: '媒体中心', href: 'media.html' },
   { label: '实验室', href: 'lab.html' },

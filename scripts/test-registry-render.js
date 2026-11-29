@@ -88,7 +88,7 @@ function runFor(dir) {
 }
 
 (async () => {
-  const dirs = ['games', 'tools', 'software'];
+  const dirs = ['tools', 'software'];
   const results = dirs.map((d) => ({ dir: d, ...runFor(d) }));
 
   // render() sets a loading state synchronously, then paints after the promise

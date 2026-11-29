@@ -30,7 +30,7 @@ console.log('[icon names]');
     for (const m of fs.readFileSync(p, 'utf8').matchAll(/mdi mdi-([a-z0-9-]+)/g)) used.add(m[1]);
   }
   // Manifest icons are rendered by JS as `mdi ${icon}`.
-  for (const d of ['games', 'tools', 'software']) {
+  for (const d of ['tools', 'software']) {
     const p = path.join(dist, d, 'manifest.json');
     if (!fs.existsSync(p)) continue;
     for (const item of JSON.parse(fs.readFileSync(p, 'utf8')).items || []) {
@@ -50,7 +50,7 @@ console.log('[page visibility]');
   const css = fs.readFileSync(path.join(dist, 'assets', 'css', 'platform.css'), 'utf8');
   const revealRule = /html\s+body\s+\.page\s*\{[^}]*opacity:\s*1/.test(css);
   ok('platform.css reveals .page', revealRule);
-  for (const rel of ['tools/index.html', 'gallery/index.html', 'software/index.html', 'games/index.html']) {
+  for (const rel of ['tools/index.html', 'gallery/index.html', 'software/index.html']) {
     const p = path.join(dist, rel);
     if (!fs.existsSync(p)) { ok(rel + ' exists', false); continue; }
     const html = fs.readFileSync(p, 'utf8');
@@ -87,7 +87,7 @@ console.log('[theme wiring]');
     ['index.html', ''], ['about-us.html', ''], ['contacts.html', ''], ['map.html', ''],
     ['media.html', ''], ['lab.html', ''],
     ['tools/index.html', '../'], ['gallery/index.html', '../'],
-    ['software/index.html', '../'], ['games/index.html', '../'],
+    ['software/index.html', '../'],
     ['apps/index.html', '../'], ['apps/media-player/index.html', '../../'],
   ];
   const css = fs.readFileSync(path.join(dist, 'assets', 'css', 'theme.css'), 'utf8');
@@ -155,7 +155,7 @@ function exists(rel) {
 // 1. Section pages must embed cards matching their current manifest (drift
 //    guard: someone edited manifest.json without re-running the build).
 console.log('[manifest -> static cards]');
-for (const d of ['games', 'tools', 'software']) {
+for (const d of ['tools', 'software']) {
   const htmlPath = path.join(dist, d, 'index.html');
   const manPath = path.join(dist, d, 'manifest.json');
   if (!fs.existsSync(htmlPath) || !fs.existsSync(manPath)) { ok(d, false, 'missing files'); continue; }
@@ -188,7 +188,7 @@ for (const p of latest.posts) {
 
 // 3. Manifests + their .js snapshots are valid
 console.log('[manifests + snapshots]');
-for (const d of ['games', 'tools', 'software']) {
+for (const d of ['tools', 'software']) {
   try {
     const m = JSON.parse(fs.readFileSync(path.join(dist, d, 'manifest.json'), 'utf8'));
     ok(d + '/manifest.json', Array.isArray(m.items) && m.items.length > 0, m.items.length + ' items');
@@ -202,7 +202,7 @@ ok('blog-latest.js snapshot', fs.existsSync(path.join(dist, 'blog-latest.js')));
 //    relative to each page's own directory (works for both HTTP and file://)
 console.log('[page links, relative to each page]');
 const pages = ['index.html', 'about-us.html', 'contacts.html', 'map.html', 'media.html', 'lab.html',
-  'apps/index.html', 'games/index.html', 'tools/index.html', 'software/index.html',
+  'apps/index.html', 'tools/index.html', 'software/index.html',
   'apps/media-player/index.html'];
 let totalRefs = 0;
 for (const rel of pages) {
@@ -228,7 +228,7 @@ for (const rel of pages) {
 // 5. Portal home essentials (relative versions)
 console.log('[portal]');
 const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-['blog/', 'software/', 'games/', 'tools/', 'latest-posts',
+['blog/', 'software/', 'tools/', 'latest-posts',
   'assets/js/latest-posts.js', 'assets/js/registry.js', 'blog-latest.js',
   'assets/css/platform.css', 'canonical', 'og:title'].forEach((k) =>
   ok('index.html contains ' + k, home.includes(k))

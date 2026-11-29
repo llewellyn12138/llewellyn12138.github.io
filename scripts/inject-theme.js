@@ -26,7 +26,6 @@ const PAGES = [
   ['about-us.html', ''],
   ['contacts.html', ''],
   ['map.html', ''],
-  ['games/index.html', '../'],
   ['tools/index.html', '../'],
   ['software/index.html', '../'],
   ['gallery/index.html', '../'],

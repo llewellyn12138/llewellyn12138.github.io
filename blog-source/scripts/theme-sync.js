@@ -111,4 +111,9 @@ const SCRIPT = `<script>
 </script>`;
 
 hexo.extend.injector.register('head_end', STYLE, 'default');
-hexo.extend.injector.register('body_end', SCRIPT, 'default');;
+// Injected at head_end on purpose: Hexo's body_end injector splices before the
+// FIRST "</body>" in the rendered HTML, and Butterfly's mermaid viewer builds a
+// full document inside a template literal — so body_end landed inside that
+// string, broke the page (the rest of the script showed up as text) and the
+// theme sync never ran.
+hexo.extend.injector.register('head_end', SCRIPT, 'default');

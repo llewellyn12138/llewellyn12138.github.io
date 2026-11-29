@@ -35,7 +35,7 @@ for (const file of pages.sort()) {
     .replace(/&[a-z]+;/gi, ' ');
   for (const ch of html) chars.add(ch);
 }
-for (const dir of ['software', 'tools', 'games', 'gallery']) {
+for (const dir of ['software', 'tools', 'gallery']) {
   const p = path.join(root, dir, 'manifest.json');
   if (!fs.existsSync(p)) continue;
   const data = JSON.parse(fs.readFileSync(p, 'utf8'));

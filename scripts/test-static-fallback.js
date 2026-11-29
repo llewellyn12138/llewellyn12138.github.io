@@ -20,7 +20,7 @@ const ok = (l, c, e) => {
   if (!c) fails++;
 };
 
-const dirs = ['games', 'tools', 'software'];
+const dirs = ['tools', 'software'];
 
 // --- 1. Static cards present with scripts stripped -------------------------
 console.log('[static fallback: JS disabled]');

@@ -22,7 +22,6 @@ const PAGES = [
   ['map.html', ''],
   ['apps/index.html', ''],
   ['apps/media-player/index.html', ''],
-  ['games/index.html', ''],
   ['tools/index.html', ''],
   ['software/index.html', ''],
   ['gallery/index.html', ''],
@@ -62,7 +61,7 @@ PAGES.forEach(function (p) {
   if (!navM) { if (!isStub) fail(file, 'no navbar nav'); }
   else {
     const n = (navM[1].match(/class="rd-nav-item/g) || []).length;
-    if (n !== 7) fail(file, 'nav items ' + n);
+    if (n !== 6) fail(file, 'nav items ' + n);
     const offNav = ['contacts.html', 'media.html', 'lab.html', 'map.html', 'apps/media-player/index.html'];
     if (offNav.indexOf(file) === -1 && !/rd-nav-item active/.test(navM[1])) fail(file, 'no active nav item');
     if ((navM[1].match(/rd-nav-item active/g) || []).length > 1) fail(file, 'multiple active nav items');
@@ -73,7 +72,7 @@ PAGES.forEach(function (p) {
   if (!ftM) { if (!isStub) fail(file, 'no footer list'); }
   else {
     const n = (ftM[1].match(/<li>/g) || []).length;
-    if (n !== 9) fail(file, 'footer items ' + n);
+    if (n !== 8) fail(file, 'footer items ' + n);
   }
 
   // share row + theme mount

@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 
-const SECTIONS = ['games', 'tools', 'software', 'gallery'];
+const SECTIONS = ['tools', 'software', 'gallery'];
 
 for (const name of SECTIONS) {
   const jsonPath = path.join(root, name, 'manifest.json');
