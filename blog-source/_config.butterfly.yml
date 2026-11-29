@@ -22,6 +22,7 @@ menu:
   归档: /archives/ || fas fa-archive
   分类: /categories/ || fas fa-folder-open
   友链: /link/ || fas fa-link
+  返回主站: https://llewellyn.top/ || fas fa-arrow-left
 
 # --------------------------------------
 # 代码块设置
