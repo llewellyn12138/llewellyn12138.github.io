@@ -30,51 +30,36 @@ html body .page { opacity: 1; }
   --pf-font-body: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-/* Display type -------------------------------------------------------------
-   Old Maruko 1 (古馬路口1號) is a Source Han Sans derivative whose strokes are
-   deliberately broken and ink-starved — a hei skeleton that looks like the
-   brush ran dry (斑驳 / 飞白 / 枯笔). It is limited to CJK by unicode-range, so
-   every Latin letter in a heading still comes from Asfalto, unchanged.
+/* Heading type -------------------------------------------------------------
+   Asfalto CN Grunge Narrow: Asfalto letterforms extended with Chinese, heavy
+   and narrow, with deliberately rough ink edges. Every heading on the site
+   uses it; body copy stays on the system sans stack.
 
-   The weight range is deliberate: declared as 300–800 the face answers a 700
-   request itself, and the browser does not synthesise a fake bold that would
-   smear the broken strokes shut. */
+   The face is declared over the whole weight range on purpose: it is one
+   static 800-weight design, and without the range a 700 request would make the
+   browser synthesise a fake bold that smears the grunge edges shut. */
 @font-face {
-  font-family: "Old Maruko";
-  src: url("../../fonts/old-maruko/oldmaruko1-demilight-subset.woff2") format("woff2");
-  font-weight: 300 800;
+  font-family: "Asfalto Grunge";
+  src: url("../../fonts/asfalto-grunge/asfalto-cn-grunge-narrow-subset.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+2E80-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 :root {
-  --pf-font-ink: "Asfalto", "Old Maruko", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --pf-font-heading: "Asfalto Grunge", "Asfalto", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-/* Poster-size headings carry the ink face; small titles stay on the body font
-   because the broken strokes turn to mush below ~24px. */
+/* Titles, not body: page titles, section titles, cards, posts, categories. */
+.pf-hero h1,
+.pf-section-head h2,
 .pf-shortcuts-head h3,
 .pf-latest-head h3,
-.pf-section-head h2,
-.pf-hero h1 {
-  font-family: var(--pf-font-ink);
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-/* "瘦长": the ink face is only a touch narrower than the system hei, so the
-   page title gets one more small squeeze. Left-anchored so it grows right. */
-.pf-hero h1 {
-  transform: scaleX(.955);
-  transform-origin: left center;
-}
-
+.pf-cat-title,
 .pf-card-title,
 .pf-post-title,
 .pf-shortcut-title {
-  font-family: var(--pf-font-body);
-  font-weight: 700;
-  letter-spacing: .01em;
+  font-family: var(--pf-font-heading);
+  letter-spacing: 0;
 }
 
 
@@ -113,7 +98,7 @@ html body .page { opacity: 1; }
 /* Sharper banner headline with a soft glow -------------------------------- */
 .swiper-slider-2 .swiper-title,
 .swiper-slider-3 .swiper-title {
-  font-family: var(--pf-font-ink);
+  font-family: var(--pf-font-heading);
   font-size: clamp(38px, 5.2vw, 68px);
   line-height: 1.08;
   letter-spacing: .03em;
@@ -593,7 +578,7 @@ html body .page { opacity: 1; }
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--pf-font-display);
+  font-family: var(--pf-font-heading);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: .06em;
