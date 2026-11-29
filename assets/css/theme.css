@@ -413,13 +413,11 @@ html[data-theme='dark'] .gl-copy:hover {
   from { transform: rotate(0deg) scale(.7); opacity: .3; }
   to   { transform: rotate(180deg) scale(1); opacity: 1; }
 }
-/* Placement: a floating button in the bottom-right corner, on every page
-   (portal and blog alike). It must clear the gallery lightbox and the
-   gallery's own toast, hence the z-index just below them. */
+/* Placement: a floating button in the bottom-right corner, on every page.
+   The template's back-to-top button (.ui-to-top) sits at right/bottom 40px and
+   is 60x60, so the switch is stacked directly above it. */
 .pf-theme-toggle.is-floating {
   position: fixed;
-  /* The template's back-to-top button (.ui-to-top) sits at right/bottom 40px,
-     60x60. Stack the switch above it instead of on top of it. */
   right: 40px;
   bottom: 114px;
   z-index: 9000;
