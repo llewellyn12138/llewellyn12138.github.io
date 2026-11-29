@@ -129,7 +129,7 @@ console.log('[theme wiring]');
 console.log('[js syntax]');
 const jsFiles = [
   'assets/js/registry.js', 'assets/js/latest-posts.js',
-  'games/manifest.js', 'tools/manifest.js', 'software/manifest.js', 'gallery/manifest.js',
+  'tools/manifest.js', 'software/manifest.js', 'gallery/manifest.js',
   'blog-latest.js',
 ];
 for (const rel of jsFiles) {
