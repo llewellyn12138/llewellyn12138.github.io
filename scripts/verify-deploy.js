@@ -41,8 +41,8 @@ const REQUIRED_FILES = [
   'software/index.html',
   'software/manifest.json',
   'assets/css/platform.css',
-  'fonts/old-maruko/oldmaruko1-demilight-subset.woff2',
-  'fonts/old-maruko/OFL.txt',
+  'fonts/asfalto-grunge/asfalto-cn-grunge-narrow-subset.woff2',
+  'fonts/asfalto-grunge/OFL.txt',
   'assets/css/theme.css',
   'assets/js/registry.js',
   'assets/js/latest-posts.js',
@@ -78,6 +78,8 @@ const FORBIDDEN = [
   'scripts/build-site.js',
   'DEPLOYMENT.md',
   'player.html',
+  'fonts/_src/AsfaltoCN-GrungeNarrow.ttf',
+  'fonts/_src/AsfaltoCN-GrungeNarrow-common.woff2',
 ];
 for (const f of FORBIDDEN) {
   ok(f + ' absent', !fs.existsSync(path.join(dist, f)));

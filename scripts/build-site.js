@@ -94,6 +94,9 @@ if (fs.existsSync(cnamePath)) {
 ['css', 'js', 'fonts', 'images', 'assets', 'apps', 'games', 'tools', 'software', 'gallery'].forEach((d) =>
   copyDir(path.join(repoRoot, d), path.join(distDir, d))
 );
+// fonts/_src holds the ~30 MB originals used to rebuild the heading subset.
+// They are gitignored and must never be published.
+fs.rmSync(path.join(distDir, 'fonts', '_src'), { recursive: true, force: true });
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
 
 console.log('[build] 4/6 generate blog-latest.json');

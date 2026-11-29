@@ -232,27 +232,29 @@ ok('dist/apps/media-player/index.html', fs.existsSync(path.join(dist, 'apps', 'm
 ok('root player.html absent from dist', !fs.existsSync(path.join(dist, 'player.html')));
 ok('dist/CNAME published', fs.existsSync(path.join(dist, 'CNAME')));
 
-// 6. Display type: the ink face ships, is wired once, and is CJK-only.
-//    A missing woff2 silently degrades every heading to the system hei (the
-//    site still works), so nothing else would catch a dropped file.
-console.log('[display type]');
+// 6. Heading type: the grunge face ships, every heading points at it, and no
+//    enormous source file leaks into the artifact. A missing woff2 only
+//    degrades headings to the system sans, so nothing else would notice.
+console.log('[heading type]');
 {
-  const font = path.join(dist, 'fonts', 'old-maruko', 'oldmaruko1-demilight-subset.woff2');
+  const dir = path.join(dist, 'fonts', 'asfalto-grunge');
+  const font = path.join(dir, 'asfalto-cn-grunge-narrow-subset.woff2');
   const exists = fs.existsSync(font);
-  let magic = '';
-  if (exists) magic = fs.readFileSync(font).subarray(0, 4).toString('latin1');
-  ok('ink font published', exists && fs.statSync(font).size > 10000,
-    exists ? fs.statSync(font).size + ' B' : 'missing');
-  ok('ink font is a real woff2', magic === 'wOF2', magic);
-  ok('ink font license shipped', fs.existsSync(path.join(dist, 'fonts', 'old-maruko', 'OFL.txt')));
+  const size = exists ? fs.statSync(font).size : 0;
+  const magic = exists ? fs.readFileSync(font).subarray(0, 4).toString('latin1') : '';
+  ok('heading font published', exists && size > 10000, exists ? size + ' B' : 'missing');
+  ok('heading font is a real woff2', magic === 'wOF2', magic);
+  ok('heading font is subsetted, not the 30 MB original', size < 1200000, size + ' B');
+  ok('heading font license shipped', fs.existsSync(path.join(dir, 'OFL.txt')));
+  ok('font sources not published', !fs.existsSync(path.join(dist, 'fonts', '_src')));
 
   const css = fs.readFileSync(path.join(dist, 'assets', 'css', 'platform.css'), 'utf8');
-  ok('platform.css declares the ink face', /font-family:\s*"Old Maruko"/.test(css));
-  ok('ink face is limited to CJK', /unicode-range:[^;]*U\+4E00-9FFF/.test(css));
-  ok('ink face claims the heading weight', /font-weight:\s*300 800/.test(css));
-  ok('hero title uses the ink face', /\.pf-hero h1\s*\{[^}]*--pf-font-ink/.test(css)
-    || /\.pf-hero h1,[\s\S]{0,400}--pf-font-ink/.test(css));
-  ok('no leftover ink-mask hack', !/mask-image:\s*var\(--pf-ink-noise\)/.test(css));
+  ok('platform.css declares the heading face', /font-family:\s*"Asfalto Grunge"/.test(css));
+  ok('heading face answers every weight (no fake bold)', /font-weight:\s*100 900/.test(css));
+  ok('heading face is wired to headings', /--pf-font-heading/.test(css) && /\.pf-card-title[\s\S]{0,300}--pf-font-heading/.test(css));
+  ok('body copy stays on the body stack', /\.pf-card-desc[\s\S]{0,200}--pf-font-body/.test(css));
+  ok('no leftover mask hack', !/pf-ink-noise/.test(css));
+  ok('no leftover Old Maruko', !/Old Maruko/.test(css));
 }
 
 console.log('\n' + totalRefs + ' local refs checked');
