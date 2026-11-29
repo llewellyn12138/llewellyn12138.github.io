@@ -90,3 +90,24 @@ jobs:
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
           commit_message: ${{ github.event.head_commit.message || 'Deploy site' }}
+
+
+  # Pages rebuilds gh-pages asynchronously after the push above, so the live
+  # check polls instead of asserting immediately. It fails the run only when
+  # the deployed build is still not serving after the budget runs out.
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify the live site
+        run: node scripts/verify-live.js
+        env:
+          LIVE_TIMEOUT_MS: '480000'
