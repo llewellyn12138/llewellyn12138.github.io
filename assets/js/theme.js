@@ -12,8 +12,8 @@
  *   PlatformTheme.set('dark' | 'light' | 'auto')
  *   PlatformTheme.current()  'light' | 'dark'
  *
- * The button markup is injected into .list-share-2 (the navbar social row) so
- * every page gets it without hand-editing each HTML file.
+ * The button markup is injected into the .rd-navbar-nav row so every page gets
+ * it without hand-editing each HTML file.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -116,7 +116,20 @@
       });
     };
 
-    // Preferred anchor: the navbar social icon row.
+    // Preferred anchor: the nav row container, right after the links. Appending
+    // to the <ul> itself pushed the button onto a second line as soon as the
+    // links filled the row, so it goes in as a flex sibling instead.
+    var navMain = document.querySelector('.rd-navbar-main');
+    if (navMain) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pf-theme-toggle pf-nav-theme';
+      wire(btn);
+      navMain.appendChild(btn);
+      paintButton(btn);
+      return;
+    }
+    // Fallback: the navbar social icon row.
     var host = document.querySelector('.list-share-2');
     if (host) {
       var li = document.createElement('li');

@@ -413,5 +413,16 @@ html[data-theme='dark'] .gl-copy:hover {
   from { transform: rotate(0deg) scale(.7); opacity: .3; }
   to   { transform: rotate(180deg) scale(1); opacity: 1; }
 }
-/* Place it inside the navbar's social row */
+/* Placement: flex sibling of the nav list, so it sits at the end of the link
+   row without ever wrapping the list. */
+.rd-navbar-main > .pf-theme-toggle {
+  flex: 0 0 auto;
+  margin-left: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 18px;
+}
+.rd-navbar-main > .pf-theme-toggle .mdi { font-size: 18px; }
+/* Kept as a fallback for pages that only expose the social row */
 .list-share-2 .pf-theme-toggle { margin-left: 6px; vertical-align: middle; }
