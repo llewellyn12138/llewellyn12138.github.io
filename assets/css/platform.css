@@ -1127,3 +1127,24 @@ html body .page { opacity: 1; }
 
 @keyframes pfFlow { to { background-position: 200% 0; } }
 .pf-shortcuts-head h3::after { background-size: 200% 100%; animation: pfFlow 3s linear infinite; }
+/* ── 四张入口卡：图标保留各自颜色（与流光/扫光动画并存） ─────────── */
+.pf-shortcut:nth-child(1) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #ffc46b, var(--pf-accent) 55%, #e0741a);
+  box-shadow: 0 10px 24px rgba(248, 147, 31, .32);
+}
+.pf-shortcut:nth-child(2) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #b09cff, var(--pf-violet) 55%, #5a3fd6);
+  box-shadow: 0 10px 24px rgba(124, 92, 255, .32);
+}
+.pf-shortcut:nth-child(3) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #7be3e3, var(--pf-teal) 55%, #119d9d);
+  box-shadow: 0 10px 24px rgba(34, 199, 199, .32);
+}
+.pf-shortcut:nth-child(4) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #7fc0ff, #2f8cf0 55%, #1c6fd0);
+  box-shadow: 0 10px 24px rgba(47, 140, 240, .32);
+}
+.pf-shortcut:nth-child(1) .pf-shortcut-inner:hover { border-color: rgba(248, 147, 31, .45); }
+.pf-shortcut:nth-child(2) .pf-shortcut-inner:hover { border-color: rgba(124, 92, 255, .45); }
+.pf-shortcut:nth-child(3) .pf-shortcut-inner:hover { border-color: rgba(34, 199, 199, .45); }
+.pf-shortcut:nth-child(4) .pf-shortcut-inner:hover { border-color: rgba(47, 140, 240, .45); }
