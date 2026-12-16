@@ -1046,3 +1046,26 @@ html body .page { opacity: 1; }
   .pf-card:hover .pf-card-media img { transform: none; }
   .pf-card:hover .pf-card-media::before { left: -70%; }
 }
+
+/* ── 首页纵向节奏打磨 ─────────────────────────────────────────────── */
+/* 字体一律不动（标题仍是 Asfalto Grunge），这里只收紧空白、统一间距。 */
+.pf-shortcuts { padding: 64px 0 24px; }
+.pf-shortcuts-head { margin-bottom: 24px; }
+.pf-shortcuts-head h3::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, var(--pf-accent), var(--pf-violet));
+}
+.pf-shortcut { padding: 0 15px 24px; }
+.pf-shortcut-inner { padding: 28px 18px 24px; }
+
+.pf-latest { padding: 56px 0 56px; }
+.pf-latest-head { margin-bottom: 22px; }
+.pf-post { padding: 0 15px 24px; }
+.pf-post-inner { padding: 14px; gap: 12px; }
+.pf-post-thumb { flex: 0 0 80px; width: 80px; height: 80px; }
+.pf-post-inner:hover { border-color: rgba(248, 147, 31, .35); }
