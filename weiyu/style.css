@@ -1,0 +1,118 @@
+:root{
+  --bg:#0d1b2a;
+  --bg2:#12263a;
+  --card:rgba(255,255,255,.06);
+  --line:rgba(160,220,255,.16);
+  --text:#e8f4ff;
+  --dim:#8fb3cc;
+  --accent:#5fc9ff;
+  --accent2:#9be7ff;
+}
+html[data-theme="light"]{
+  --bg:#eef8ff;
+  --bg2:#dff1ff;
+  --card:rgba(255,255,255,.72);
+  --line:rgba(60,140,200,.18);
+  --text:#123047;
+  --dim:#5b7d95;
+  --accent:#2f9fe0;
+  --accent2:#1f7fbf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+a{color:var(--accent)}
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bubbles i{
+  position:absolute;bottom:-40px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(120,220,255,.06));
+  border:1px solid rgba(160,225,255,.25);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(0) scale(.8);opacity:0}
+  10%{opacity:.7}
+  100%{transform:translateY(-110vh) scale(1.15);opacity:0}
+}
+header.top{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;gap:18px;
+  padding:14px 22px;
+  backdrop-filter:blur(10px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-size:20px;font-weight:700;letter-spacing:.15em;text-decoration:none;color:var(--text)}
+header nav{display:flex;gap:16px;margin-left:auto}
+header nav a{text-decoration:none;font-size:14px;color:var(--dim)}
+header nav a:hover{color:var(--accent)}
+.theme-btn{
+  border:1px solid var(--line);background:transparent;color:var(--text);
+  border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;
+}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 60px}
+.hero{text-align:center;padding:56px 0 30px}
+.whale{position:relative;width:120px;height:120px;margin:0 auto 18px}
+.whale .face{
+  position:absolute;inset:0;border-radius:50% 50% 46% 46%;
+  background:radial-gradient(circle at 34% 30%,#d9f3ff,#7cc7f0 62%,#3a8cc4);
+  box-shadow:0 10px 30px rgba(0,120,200,.35);
+}
+.whale .ear{
+  position:absolute;top:4px;width:26px;height:38px;
+  background:#5aa9d8;border-radius:60% 60% 40% 40%;
+}
+.whale .ear-l{left:-10px;transform:rotate(-24deg)}
+.whale .ear-r{right:-10px;transform:rotate(24deg)}
+.whale .tail{
+  position:absolute;right:-34px;bottom:2px;width:46px;height:28px;
+  background:#3f91c7;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  transform-origin:left center;
+  animation:sway 2.6s ease-in-out infinite;
+}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+.hero h1{font-size:40px;margin:0;letter-spacing:.08em}
+.hero .sub{margin:6px 0 0;color:var(--dim)}
+.greet{margin:10px 0 16px;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tags span{
+  font-size:12px;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);color:var(--dim);
+}
+.card{
+  margin:22px 0;padding:22px 24px;border-radius:18px;
+  background:var(--card);border:1px solid var(--line);
+  backdrop-filter:blur(6px);
+}
+.card h2{margin:0 0 10px;font-size:18px;letter-spacing:.1em;color:var(--accent)}
+.card p{margin:8px 0}
+.dim{color:var(--dim);font-size:13px}
+.videos{display:grid;gap:10px}
+.video{
+  display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--text);
+  border:1px solid var(--line);background:rgba(120,200,255,.06);
+  transition:transform .18s ease,border-color .18s ease;
+}
+.video:hover{transform:translateX(4px);border-color:var(--accent)}
+.vnum{font-size:12px;color:var(--dim)}
+.vtitle{font-size:15px}
+.vmeta{font-size:12px;color:var(--dim)}
+.notes{list-style:none;padding:0;margin:0}
+.notes li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.notes li:last-child{border-bottom:0}
+.notes time{color:var(--accent);font-size:12px;margin-right:8px}
+footer{text-align:center;color:var(--dim);font-size:12px;padding:20px;position:relative;z-index:1}
+@media (max-width:520px){
+  .hero h1{font-size:32px}
+  header nav{gap:10px}
+  header nav a{font-size:12px}
+}

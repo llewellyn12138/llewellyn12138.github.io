@@ -9,6 +9,7 @@ on:
       - 'blog-source/**'
       - 'apps/**'
       - 'games/**'
+      - 'weiyu/**'
       - 'tools/**'
       - 'software/**'
       - 'assets/**'

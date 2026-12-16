@@ -91,7 +91,7 @@ if (fs.existsSync(cnamePath)) {
 ['index.html', 'about-us.html', 'contacts.html', 'map.html', 'media.html', 'lab.html'].forEach(
   copyFileIfExists
 );
-['css', 'js', 'fonts', 'images', 'assets', 'apps', 'games', 'tools', 'software', 'gallery'].forEach((d) =>
+['css', 'js', 'fonts', 'images', 'assets', 'apps', 'games', 'tools', 'software', 'gallery', 'weiyu'].forEach((d) =>
   copyDir(path.join(repoRoot, d), path.join(distDir, d))
 );
 // fonts/_src holds the ~30 MB originals used to rebuild the heading subset.
