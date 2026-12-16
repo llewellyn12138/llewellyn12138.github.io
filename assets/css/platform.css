@@ -1069,3 +1069,31 @@ html body .page { opacity: 1; }
 .pf-post-inner { padding: 14px; gap: 12px; }
 .pf-post-thumb { flex: 0 0 80px; width: 80px; height: 80px; }
 .pf-post-inner:hover { border-color: rgba(248, 147, 31, .35); }
+
+/* ── 四张入口卡：图标各给一个颜色，卡片描边跟着变 ───────────────── */
+.pf-shortcut:nth-child(1) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #ffc46b, var(--pf-accent) 55%, #e0741a);
+  box-shadow: 0 10px 24px rgba(248, 147, 31, .32);
+}
+.pf-shortcut:nth-child(2) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #b09cff, var(--pf-violet) 55%, #5a3fd6);
+  box-shadow: 0 10px 24px rgba(124, 92, 255, .32);
+}
+.pf-shortcut:nth-child(3) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #7be3e3, var(--pf-teal) 55%, #119d9d);
+  box-shadow: 0 10px 24px rgba(34, 199, 199, .32);
+}
+.pf-shortcut:nth-child(4) .pf-shortcut-icon {
+  background: linear-gradient(135deg, #7fc0ff, #2f8cf0 55%, #1c6fd0);
+  box-shadow: 0 10px 24px rgba(47, 140, 240, .32);
+}
+.pf-shortcut:nth-child(1) .pf-shortcut-inner:hover { border-color: rgba(248, 147, 31, .45); }
+.pf-shortcut:nth-child(2) .pf-shortcut-inner:hover { border-color: rgba(124, 92, 255, .45); }
+.pf-shortcut:nth-child(3) .pf-shortcut-inner:hover { border-color: rgba(34, 199, 199, .45); }
+.pf-shortcut:nth-child(4) .pf-shortcut-inner:hover { border-color: rgba(47, 140, 240, .45); }
+.pf-shortcut:nth-child(1) .pf-shortcut-inner:hover .pf-shortcut-icon { box-shadow: 0 14px 30px rgba(248, 147, 31, .45); }
+.pf-shortcut:nth-child(2) .pf-shortcut-inner:hover .pf-shortcut-icon { box-shadow: 0 14px 30px rgba(124, 92, 255, .45); }
+.pf-shortcut:nth-child(3) .pf-shortcut-inner:hover .pf-shortcut-icon { box-shadow: 0 14px 30px rgba(34, 199, 199, .45); }
+.pf-shortcut:nth-child(4) .pf-shortcut-inner:hover .pf-shortcut-icon { box-shadow: 0 14px 30px rgba(47, 140, 240, .45); }
+/* 卡片顶部那条渐变线常驻，不再只 hover 才出来 */
+.pf-shortcut-inner::before { transform: scaleX(1); opacity: .9; }
